@@ -1,0 +1,32 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verse mic calibration</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background:#111; color:#eee;
+         display:flex; flex-direction:column; align-items:center; gap:1.2em;
+         padding:2em 1.2em; text-align:center; }
+  button { font-size:1.6em; padding:0.9em 2.2em; border-radius:1em; border:0;
+           background:#e8b34b; color:#111; font-weight:700; }
+  button:active { transform: scale(0.98); }
+  p { max-width: 28em; line-height:1.45; margin:0; color:#bbb; }
+  #state { color:#e8b34b; min-height:1.4em; font-weight:600; }
+</style>
+<h2>Verse mic calibration</h2>
+<p>Set this phone's volume to about <b>75&ndash;80%</b> (not maximum &mdash; the
+limiter spoils the measurement). Hold it <b>30&ndash;50&nbsp;cm</b> from the mic,
+pointed at it.</p>
+<p>Keep the room quiet for the first three seconds &mdash; that part measures your
+noise floor. <b>Move the phone a few centimetres between the three sweeps.</b></p>
+<button id="go">Play the sweep</button>
+<div id="state"></div>
+<audio id="sweep" src="calibration-sweep-48k.wav" preload="auto"></audio>
+<script>
+  const a = document.getElementById('sweep');
+  const s = document.getElementById('state');
+  document.getElementById('go').onclick = () => {
+    a.currentTime = 0;
+    a.play();
+    s.textContent = 'playing — quiet for 3 s, then three sweeps';
+  };
+  a.onended = () => { s.textContent = 'done — check the plugin'; };
+</script>
